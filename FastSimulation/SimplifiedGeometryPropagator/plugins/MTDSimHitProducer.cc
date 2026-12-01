@@ -224,13 +224,14 @@ namespace fastsim {
         exitPoint = entryPoint;
       }
 
+      if ( detUnitId > 0 )
       btlHits_->emplace_back(entryPoint,
                              exitPoint,
                              static_cast<float>(p),
                              static_cast<float>(t),
                              static_cast<float>(energyDeposit),
                              particle.pdgId(),
-                             detUnitId,
+                             detUnitId-1,
                              simTrackId,
                              0.f,
                              0.f);
@@ -277,6 +278,7 @@ namespace fastsim {
         exitPoint = entryPoint;
       }
 
+      if ( detUnitId > 0 )
       etlHits_->emplace_back(entryPoint,
                              exitPoint,
                              static_cast<float>(p),
